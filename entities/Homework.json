@@ -1,0 +1,43 @@
+{
+    "name": "Homework",
+    "type": "object",
+    "properties": {
+        "subject": {
+            "type": "string",
+            "description": "Subject name"
+        },
+        "title": {
+            "type": "string",
+            "description": "Assignment description"
+        },
+        "priority": {
+            "type": "string",
+            "enum": [
+                "high",
+                "medium",
+                "high"
+            ],
+            "default": "medium"
+        },
+        "due_date": {
+            "type": "string",
+            "format": "date"
+        },
+        "estimated_hours": {
+            "type": "number",
+            "description": "Estimated time to complete"
+        },
+        "completed": {
+            "type": "boolean",
+            "default": false
+        },
+        "notes": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "subject",
+        "title",
+        "due_date"
+    ]
+}

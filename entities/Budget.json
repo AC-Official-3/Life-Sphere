@@ -1,0 +1,40 @@
+{
+    "name": "Budget",
+    "type": "object",
+    "properties": {
+        "category": {
+            "type": "string",
+            "enum": [
+                "Groceries",
+                "Utilities",
+                "Entertainment",
+                "Travel",
+                "Food & Dining",
+                "Shopping",
+                "Healthcare",
+                "Education",
+                "Transport",
+                "Bills",
+                "Other"
+            ],
+            "description": "Budget category"
+        },
+        "monthly_limit": {
+            "type": "number",
+            "description": "Monthly spending limit for this category"
+        },
+        "alert_threshold": {
+            "type":"number",
+            "default": 80,
+            "description": "Alert when the spending reaches this percentage (e.g., 80 for 80% )"
+        },
+        "active": {
+            "type": "boolean",
+            "default": true
+        }
+    },
+    "required": [
+        "category",
+        "monthly_limit"
+    ]
+}

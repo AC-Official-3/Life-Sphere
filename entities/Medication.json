@@ -1,0 +1,45 @@
+{
+    "name": "Medication",
+    "type": "object",
+    "properties": {
+        "name": {
+            "type": "string",
+            "description": "Medication name"
+        },
+        "dosage": {
+            "type": "string",
+            "description": "Dosage amount and unit"
+        },
+        "frequency": {
+            "type": "string",
+            "enum": [
+                "once_daily",
+                "twice_daily",
+                "three_times_daily",
+                "weekly",
+                "as_needed"
+            ],
+            "description": "How often to take"
+        },
+        "times": {
+            "type": "array",
+            "description": "Times to take medication",
+            "items": {
+                "type": "string"
+            }
+        },
+        "notes": {
+            "type": "string",
+            "description": "Additional notes"
+        },
+        "active": {
+            "type": "boolean",
+            "default": true
+        }
+    },
+    "required": [
+        "name",
+        "dosage",
+        "frequency"
+    ]
+}

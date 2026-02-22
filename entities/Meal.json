@@ -1,0 +1,42 @@
+{
+    "name": "Meal",
+    "type": "object",
+    "properties": {
+        "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Date of meal"
+        },
+        "meal_type": {
+            "type": "string",
+            "enum": [
+                "breakfast",
+                "lunch",
+                "dinner",
+                "brunch",
+                "snack"
+            ],
+            "description": "Type of meal"
+        },
+        "name": {
+            "type": "string",
+            "description": "Meal name"
+        },
+        "recipe": {
+            "type": "string",
+            "description": "Recipe or ingredients"
+        },
+        "image_url": {
+            "type": "string",
+            "description": "Image of the meal"
+        },
+        "notes": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "date",
+        "meal_type",
+        "name"
+    ]
+}

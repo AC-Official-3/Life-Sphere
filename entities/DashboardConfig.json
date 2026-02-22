@@ -1,0 +1,57 @@
+{
+    "name": "DashboardConfig",
+    "type": "object",
+    "properties": {
+        "user_email": {
+            "type": "string",
+            "description": "User email"
+        },
+        "module_order": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Order of modules on dashboard"
+        },
+        "visible_modules":{
+            "type": "array",
+            "itenms": {
+                "type":"string"
+            },
+            "description": "List of visible module IDs"
+        },
+        "custom_goals": {
+            "type": "object",
+            "description": "Custom goals for each module",
+            "properties": {
+                "tasks_per_week": {
+                    "type": "number",
+                    "default": 10
+                },
+                "water_glasses_daily": {
+                    "type": "number",
+                    "default": 8
+                },
+                "budget_adherence_percent": {
+                    "type": "number",
+                    "default": 80
+                },
+                "study_hours_weekly": {
+                    "type": "number",
+                    "default": 10
+                },
+                "screen_time_max_daily": {
+                    "type": "number",
+                    "default": 400
+                },
+                "medication_adherence_percent": {
+                    "type": "number",
+                    "default": 100
+                }
+            }
+        }
+    },
+    "required": [
+        "user_email"
+    ]
+}

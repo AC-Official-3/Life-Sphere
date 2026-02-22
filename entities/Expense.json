@@ -1,0 +1,75 @@
+{
+    "name": "Expense",
+    "type": "object",
+    "properties": {
+        "name": {
+            "type": "string",
+            "description": "Expense description"
+        },
+        "amount": {
+            "type": "number",
+            "description": "Amount spent"
+        },
+        "currency": {
+            "type": "string",
+            "default": "INR",
+            "description": "Currency code (e.g. INR, USD, EUR)"
+        },
+        "category": {
+            "type": "string",
+            "enum": [
+                "food",
+                "transport",
+                "entertainment",
+                "shopping",
+                "utilities",
+                "health",
+                "education",
+                "personal",
+                "other"
+            ]
+        },
+        "date": {
+            "type": "string",
+            "format": "date"
+        },
+        "notes": {
+            "type": "string"
+        },
+        "payment_method": {
+            "type": "string",
+            "enum": [
+                "cash",
+                "card",
+                "upi",
+                "other"
+            ]
+        },
+        "is_recurring": {
+            "type": "boolean",
+            "default": false,
+            "description": "Weher this is a recurring expense"
+        },
+        "recurring_frequency": {
+            "type": "string",
+            "enum": [
+                "daily",
+                "weekly",
+                "monthly",
+                "yearly"
+            ],
+            "description": "Frequency of recurring expense"
+        },
+        "next_due_date": {
+            "type":"string",
+            "format":"date",
+            "description": "Next occurrence date for recurring expense"
+        }
+    },
+    "required": [
+        "name",
+        "amount",
+        "category",
+        "date"
+    ]
+}

@@ -1,0 +1,42 @@
+{
+    "name": "ClassSchedule",
+    "type": "object",
+    "properties": {
+        "course_name": {
+            "type": "string",
+            "descripton": "Course or subject name"
+        },
+        "day_of_week": {
+            "type": "string",
+            "enum": [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursay",
+                "friday",
+                "saturday",
+                "sunday"
+            ]
+        },
+        "start_time": {
+            "type": "string",
+            "description": "Class start time"
+        },
+        "duration_minutes": {
+            "type": "number",
+            "default": 60
+        },
+        "location":{
+            "type": "string"
+        },
+        "color": {
+            "type": "string",
+            "description": "Color for display"
+        }
+    },
+    "required": [
+        "course_name",
+        "day_of_week",
+        "start_time"
+    ]
+}

@@ -1,0 +1,100 @@
+{
+    "name": "LifeEvent",
+    "type": "object",
+    "properties": {
+        "title": {
+            "type": "string",
+            "description": "Event or person name"
+        },
+        "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Event date"
+        },
+        "time": {
+            "type": "string",
+            "description": "Event time (HH:MM format)"
+        },
+        "location": {
+            "type": "string",
+            "description": "Event lovation or venue"
+        },
+        "event_type": {
+            "type": "string",
+            "enum": [
+                "birthday",
+                "anniversary",
+                "holiday",
+                "memorial",
+                "party",
+                "meeting",
+                "other"
+            ],
+            "description": "Type of event"
+        },
+        "is_planned_event": {
+            "type": "boolean",
+            "default": false,
+            "description": "Wether this is a planned event with guests"
+        },
+        "guests": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "rsvp_status": {
+                        "type":"string",
+                        "enum": [
+                            "pending",
+                            "accepted",
+                            "declined"
+                        ]
+                    }
+                }
+            },
+            "description": "Guest list with RSVP tracking"
+        },
+        "attachments": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "url": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    }
+                }
+            },
+            "description": "Files attached to event (invitations, menus, etc)"
+        },
+        "recurring": {
+            "type": "boolean",
+            "default": true,
+            "description": "Repeats yearly"
+        },
+        "reminder_days": {
+            "type": "number",
+            "default": 1,
+            "description": "Days before to remind"
+        },
+        "notee": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "title",
+        "date",
+        "event_type"
+    ]
+}
